@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Card Counter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Фиксированное меню со статистикой -->
+    <nav class="fixed-menu">
+        <div class="menu-content">
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Переключить тему">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="menu-stats">
+                <div class="stat-item enhanced">
+                    <label>Running Count</label>
+                    <div class="stat-value-wrapper">
+                        <div class="stat-value" id="runningCountMenu">0</div>
+                        <div class="stat-indicator" id="runningCountIndicator"></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill" id="runningCountBar"></div>
+                    </div>
+                </div>
+                <div class="stat-item enhanced">
+                    <label>True Count</label>
+                    <div class="stat-value-wrapper">
+                        <div class="stat-value" id="trueCountMenu">0</div>
+                        <div class="stat-indicator" id="trueCountIndicator"></div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill" id="trueCountBar"></div>
+                    </div>
+                </div>
+                <div class="stat-item enhanced recommendation-item">
+                    <label>Рекомендация</label>
+                    <div class="recommendation-badge" id="recommendationMenu">—</div>
+                    <div class="recommendation-confidence" id="recommendationConfidence"></div>
+                </div>
+                <div class="stat-item enhanced bet-item">
+                    <label>Ставка</label>
+                    <div class="bet-badge" id="betRecommendationMenu">—</div>
+                    <div class="bet-indicator" id="betIndicator"></div>
+                </div>
+                <div class="stat-item">
+                    <label>Колод</label>
+                    <input type="number" id="decksInput" min="1" max="8" value="6" class="decks-input-menu">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-wrapper">
+
+        <!-- Отображение карт -->
+        <section class="cards-section">
+            <div class="cards-display">
+                <div class="player-cards">
+                    <h3>👤 Мои карты</h3>
+                    <div class="cards-list" id="playerCards">
+                        <div class="empty-state">Нет карт</div>
+                    </div>
+                    <div class="hand-value" id="playerValue">Очки: 0</div>
+                </div>
+                <div class="dealer-cards">
+                    <h3>🎩 Дилер</h3>
+                    <div class="cards-list" id="dealerCards">
+                        <div class="empty-state">Нет карт</div>
+                    </div>
+                    <div class="hand-value" id="dealerValue">Очки: 0</div>
+                </div>
+                <div class="others-cards">
+                    <h3>👥 Другие игроки</h3>
+                    <div class="cards-list" id="othersCards">
+                        <div class="empty-state">Нет карт</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </div>
+    </div>
+
+    <!-- Плавающая кнопка ввода -->
+    <button class="floating-input-btn" id="floatingInputBtn">
+        <span class="btn-icon">🃏</span>
+        <span class="btn-text">Ввод карт</span>
+    </button>
+
+    <!-- Панель ввода карт (выезжает снизу) -->
+    <div class="input-panel" id="inputPanel">
+        <div class="input-panel-header">
+            <h3>Ввод карт</h3>
+            <button class="close-panel-btn" id="closePanelBtn">✖</button>
+        </div>
+        
+        <!-- Выбор типа игрока в панели -->
+        <div class="input-panel-player-type">
+            <div class="player-type-buttons-compact">
+                <button class="player-type-btn-compact active" data-type="player" id="btnPlayerPanel">
+                    👤 Мои карты
+                </button>
+                <button class="player-type-btn-compact" data-type="dealer" id="btnDealerPanel">
+                    🎩 Дилер
+                </button>
+                <button class="player-type-btn-compact" data-type="others" id="btnOthersPanel">
+                    👥 Другие
+                </button>
+            </div>
+        </div>
+
+        <!-- Кнопки карт -->
+        <div class="input-panel-cards">
+            <div class="cards-buttons-compact">
+                <button class="card-btn-compact" data-card="2">2</button>
+                <button class="card-btn-compact" data-card="3">3</button>
+                <button class="card-btn-compact" data-card="4">4</button>
+                <button class="card-btn-compact" data-card="5">5</button>
+                <button class="card-btn-compact" data-card="6">6</button>
+                <button class="card-btn-compact" data-card="7">7</button>
+                <button class="card-btn-compact" data-card="8">8</button>
+                <button class="card-btn-compact" data-card="9">9</button>
+                <button class="card-btn-compact" data-card="10">10</button>
+                <button class="card-btn-compact" data-card="J">J</button>
+                <button class="card-btn-compact" data-card="Q">Q</button>
+                <button class="card-btn-compact" data-card="K">K</button>
+                <button class="card-btn-compact" data-card="A">A</button>
+            </div>
+        </div>
+
+        <!-- Действия -->
+        <div class="input-panel-actions">
+            <button class="action-btn-compact undo-btn" id="undoBtn">↶ Отменить</button>
+            <button class="action-btn-compact new-round-btn" id="newRoundBtn">🔄 Раунд</button>
+            <button class="action-btn-compact new-deck-btn" id="newDeckBtn">🃏 Колода</button>
+        </div>
+    </div>
+
+    <!-- Overlay для закрытия панели -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
